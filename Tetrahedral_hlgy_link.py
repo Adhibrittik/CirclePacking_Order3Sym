@@ -28,15 +28,34 @@ for i in range(1,26):
 the orientable tetrahedral census of Fominykh, Garoufalidis, Goerner, Tarkaev and Vesnin 
 which have 25 or fewer tetrahedra in their tetrahedral decompositions'''
 
-def Cusp_list(M):
-    '''returns a maximal list of cusps of M such that no two cusps in the list
-    are exchanged by a symmetry of M'''
+
+#def Cusp_list(M): '''This commented function is the old Cusp_list function'''
+    #G=M.symmetry_group()
+    #IG=G.isometries()
+    #L=range(M.num_cusps())
+    #K=[]
+    #for g in IG:
+        #for i in L:
+            #if g.cusp_images()[i]>i and g.cusp_images()[g.cusp_images()[i]]==i:
+                #K.append(g.cusp_images()[i])
+    #return list(set(L)-set(K))
+
+
+def Cusp_list_full_isom(M):
+    '''returns a maximal list of cusps of M such that no cusp in the list
+    is sent to another cusp in the list by a self-isometry of M''' 
     G=M.symmetry_group()
     IG=G.isometries()
     L=range(M.num_cusps())
     K=[]
     for g in IG:
         for i in L:
-            if g.cusp_images()[i]>i and g.cusp_images()[g.cusp_images()[i]]==i:
+            if g.cusp_images()[i]>i:
                 K.append(g.cusp_images()[i])
     return list(set(L)-set(K))
+
+
+
+
+    
+
