@@ -4,12 +4,14 @@ import json
 
 
 
+#Updated previous Cusp_list function to Cusp_list_full_isom function from the updated Tetrahedral_hlgy_link.py file
+
 All=[]
 
 for M in Tetrahedral_hlgy_link.K_hlgy_lk:
-    for i in Tetrahedral_hlgy_link.Cusp_list(M):
+    for i in Tetrahedral_hlgy_link.Cusp_list_full_isom(M):
         All.append((M,i))# All contains all (M,i) such that
-# M is in K_hlgy_lk and i in Cusp_list(M) 
+# M is in K_hlgy_lk and i in Cusp_list_full_isom(M) 
 
 print('The total numbr of cases that we check: ')
 print(len(All))
@@ -18,7 +20,7 @@ Nice_link=[]
 Excep_link=[]
 
 for M in Tetrahedral_hlgy_link.K_hlgy_lk:
-    for i in Tetrahedral_hlgy_link.Cusp_list(M):
+    for i in Tetrahedral_hlgy_link.Cusp_list_full_isom(M):
         if TwoCentroids.Free_rot_strng(M,i)==True:
             Excep_link.append((Tetrahedral_hlgy_link.K_hlgy_lk.index(M),M.name(),i,M.triangulation_isosig(decorated=False)))
         else:
